@@ -1,3 +1,4 @@
+// 一時保存した会話を専用タブで開き、HTML 保存と印刷を受け付ける。
 'use strict';
 (async () => {
   const message = document.getElementById('message');
@@ -29,6 +30,7 @@
     document.head.appendChild(style);
     document.getElementById('conversation').appendChild(root);
     document.title = payload.title;
+    // 画像の表示を待つ。読み込みが終わらない場合は一定時間で先へ進む。
     const images = [...root.querySelectorAll('img')];
     images.forEach(img => img.loading = 'eager');
     await Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {

@@ -1,3 +1,4 @@
+// 表示中の会話を集め、保存や印刷に使うプレビューを組み立てる。
 'use strict';
 
 (async () => {
@@ -67,6 +68,7 @@
   /**
    * スタンドアロンHTMLファイルとしてダウンロード保存
    */
+  // プレビューを単体で開ける HTML にまとめて保存する。
   function downloadHtmlFile(filename, rootEl) {
     if (!rootEl) return;
     const styleEl = document.getElementById(STYLE_ID);
